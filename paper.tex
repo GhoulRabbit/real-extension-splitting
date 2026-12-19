@@ -1,0 +1,1163 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HB}{H^2_{\mathrm{Bor}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\zz}{\mathcal Z}
+\newcommand{\Sig}[1]{\symbfup{\Sigma}^{0}_{#1}}
+\newcommand{\Pie}[1]{\symbfup{\Pi}^{0}_{#1}}
+\newcommand{\Dif}[1]{\mathrm D(\Pie{#1})}
+\newcommand{\Hd}{\mathsf H}
+\newcommand{\Bd}{\mathsf B}
+\newcommand{\Zd}{\mathsf Z}
+\newcommand{\M}{\mathbb R^{\mathbb N}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\mc}{\mathfrak c}
+\hypersetup{pdftitle={Turbulence and splitting of Borel extensions of Euclidean space},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Turbulence and splitting of Borel extensions\\of Euclidean space\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 19 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We study symmetric Borel cocycles on $\R^d$ with Polish abelian
+coefficients. Every such cocycle is a limit in measure of coboundaries.
+If one extension fails to split, the coboundary action is turbulent
+and there is a Cantor set of classes linearly independent over $\R$.
+The splitting locus realizes every complexity class of a nonclosed
+Polishable subgroup. The corresponding extension relations are
+pairwise distinct up to Borel bireducibility, even on one fixed
+space of inputs. One family of real-valued cocycles suffices for
+the whole spectrum. Its values lie in a fixed compact set of Hausdorff
+dimension zero inside any prescribed uncountable Polishable subgroup
+of the line. Only the group in which a primitive is sought varies.
+The proofs use small carries on Euclidean lattices and a representation
+of operator ranges by lifts of one-parameter subgroups.
+
+\section{How much can a carry detect?}
+
+Let $m(t)=\lfloor t+1/2\rfloor$ and let $r(t)=t-m(t)$. The integer
+\[
+          \kappa(u,v)=m(u+v)-m(u)-m(v)
+                     =r(u)+r(v)-r(u+v)
+\]
+is $0$, $1$ or $-1$. For a sequence $a$ of real numbers form the
+sequence of carries
+\begin{equation}\label{eq:lead}
+       c_a(x,y)_j=\kappa(2^j a_j x,2^j a_j y),\qquad j\ge 1.
+\end{equation}
+Ask for a Borel function $f$ satisfying
+\begin{equation}\label{eq:primitive}
+          f(x)+f(y)-f(x+y)=c_a(x,y).
+\end{equation}
+With arbitrary integer sequences as values we can use
+$f(x)_j=-m(2^j a_j x)$. In fact this is the only choice. Two
+solutions differ coordinatewise by a homomorphism from $\R$ to
+$\Z$, necessarily zero by divisibility.
+
+Now require $\sum_j 4^{-j}f(x)_j^2<\infty$ for every $x$. Every
+right hand side in \eqref{eq:lead} meets the bound. Evaluating the
+unique candidate at $x=1$ shows that a solution exists precisely when
+$a\in\ell^2$, since $|2^{-j}m(2^j a_j)-a_j|\le 2^{-j-1}$.
+Thus for $a_j=1$ every finite truncation splits and the full
+sequence fails to split. We will show that the \emph{same} test with
+a different group of allowed integer sequences can detect every
+Borel complexity compatible with a proper dense Polishable subgroup.
+We will also explain why approximation by split extensions works for
+arbitrary Polish abelian coefficients, including groups with no
+coordinate description.
+
+Put $V=\R^d$ for $1\le d<\infty$. A standard Borel abelian group
+has a standard Borel underlying space and Borel group operations.
+For such a group $G$ let $\Hd_d(G)$ denote symmetric Borel
+two-cocycles on $V$ modulo Borel coboundaries, with the equations
+imposed everywhere. The cocycle equations are
+\begin{equation}\label{eq:coc}
+ c(x,y)=c(y,x),\qquad
+ c(x,y)+c(x+y,z)=c(y,z)+c(x,y+z).
+\end{equation}
+We write $\delta f$ for the left side of \eqref{eq:primitive}.
+The class is zero precisely when the associated abelian extension
+has a Borel homomorphic section. Equivalence fixes both end groups.
+
+For Polish $G$ we use the closed group $\Zd_d(G)$ of solutions of
+\eqref{eq:coc} almost everywhere in $L^0(V^2,G)$, with local
+convergence in measure. Write $\Bd_d(G)=\delta L^0(V,G)$.
+Section~\ref{sec:model} identifies $\Hd_d(G)$ with
+$\Zd_d(G)/\Bd_d(G)$. This distinction matters for restrictions to
+lines, which are null sets in higher dimension.
+
+\begin{theorem}\label{thm:turb}
+For every standard Borel abelian $G$, pullback by real dilations
+makes $\Hd_d(G)$ a real vector space, and restriction to the coordinate
+axes gives a natural isomorphism
+\[
+                         \Hd_d(G)\simeq \Hd_1(G)^d .
+\]
+For Polish $G$ the subgroup $\Bd_d(G)$ is dense in $\Zd_d(G)$.
+Exactly one of the following alternatives holds.
+\begin{enumerate}
+\item Every extension splits.
+\item The action $f\cdot c=c+\delta f$ of $L^0(V,G)$ on $\Zd_d(G)$
+is turbulent. Extension equivalence admits no Borel classification
+by countable structures. A Cantor subset of $\Zd_d(G)$ represents
+linearly independent classes over $\R$.
+\end{enumerate}
+In the second case the dimension is $\mc=2^{\aleph_0}$.
+\end{theorem}
+
+In particular the abstract isomorphism type for Polishable $G$
+is independent of the positive finite dimension. The isomorphism
+with a finite power is canonical once the axes are fixed. Identifying
+a nonzero space with that power as abstract vector spaces requires
+a further choice. The dimension-zero base has trivial cohomology.
+
+A subgroup of a Polish group is \emph{Polishable} if it admits a
+Polish group topology with continuous inclusion. This topology is
+unique by the Borel isomorphism and automatic continuity theorems.
+Here $\Sig\alpha$ and $\Pie\alpha$ are the additive and multiplicative
+Borel classes, and $\Dif\alpha$ consists of differences of two
+$\Pie\alpha$ sets. Exact class $\Gamma$ means membership in
+$\Gamma$ with complement outside $\Gamma$. Let $\mathcal L$ be
+the following list, with all ordinals countable and sums in the
+displayed order.
+\begin{equation}\label{eq:list}
+\begin{aligned}
+ &\Pie\lambda &&(\lambda>0\text{ a limit}),\\
+ &\Sig{1+\rho},\quad\Dif{1+\rho},\quad\Pie{1+\rho+1}
+                    &&(\rho\text{ a successor}).
+\end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm:spectrum}
+For Polish abelian coefficients the possible exact classes of a
+proper splitting locus $\Bd_d(G)$ in $\Zd_d(G)$ are precisely
+$\mathcal L$. Each class occurs with one coefficient group working
+for all positive finite $d$.
+\end{theorem}
+
+There is a uniformity in this assertion that survives passage to
+subgroups of the real line. Give $M=\M$ the product topology.
+For $a\in M^d$ write $a^i$ for column $i$ and $a_j$ for row $j$.
+\begin{theorem}\label{thm:common}
+Let $U$ be any uncountable Polishable subgroup of $\R$. There are
+a $\sigma$-compact Polishable subgroup $K\subset U$ of Hausdorff
+dimension zero, a compact set $C\subset K$ and real numbers
+$\beta_j\in U$ with the following property. For every
+$\Gamma\in\mathcal L$ there is a Polishable subgroup
+$C\subset G_\Gamma\subseteq K$ of exact class $\Gamma$ in $\R$ and
+a dense proper linear subspace $H_\Gamma\subset M$ of exact class
+$\Gamma$ in $M$. For every $d$ the formula
+\begin{equation}\label{eq:formula}
+  c_a(x,y)=\sum_{j\ge1}\beta_j
+     \kappa(2^j a_j\cdot x,2^j a_j\cdot y)
+\end{equation}
+takes values in $C$ and depends continuously on $a$ in
+$\Zd_d(G_\Gamma)$. It induces a real-linear isomorphism
+\[
+      M^d/H_\Gamma^d \longrightarrow \Hd_d(G_\Gamma).
+\]
+Both $\Bd_d(G_\Gamma)$ and its preimage under this family have
+exact class $\Gamma$. In its Polish topology $G_\Gamma$ is a
+totally disconnected closed subgroup of a separable real Fréchet
+space, a Banach space for all nonlimit entries of the list. It
+has a neighborhood of zero containing no nontrivial subgroup.
+The set $C$ is compact also in every one of these group topologies.
+\end{theorem}
+
+\subsection*{The questions and the method}
+
+Richter \cite[Theorem 4.6 and Questions 5.1--5.2]{Richter} proved
+vanishing for countable coefficients and asked about uncountable
+Borel groups, including the dependence on $d$. A nonsplit example
+in a Borel subgroup of the line was already known from an idea of
+Hjorth recorded by Kanovei and Reeken \cite{KR}, as recounted
+in \cite[Section 5]{Richter}.
+Theorem~\ref{thm:turb} separates the algebraic dependence on $d$
+from the complexity of recognizing equivalent cocycles. For general
+standard Borel groups the assertion here is the finite-power formula.
+The dichotomy uses Polishability. The results leave open an intrinsic
+description of all coefficient groups giving vanishing.
+
+Our first argument replaces a section by its values on a fine lattice
+and a small remainder. Uniform control of the remainder gives a
+path of approximations. A single approximation would give density,
+but would leave open whether one can move locally by small changes
+of a primitive. The paths supply precisely this control.
+
+Hjorth \cite[Corollary 3.5]{Subgroups} had shown that Polishable
+subgroups of any uncountable abelian Polish group have unbounded
+Borel complexity. The list \eqref{eq:list} and the Banach operator ranges used below
+come from Lupini \cite[Theorems 1.1, 1.4 and Corollary 13.10]{Lupini}.
+The problem in applying that classification is to realize a prescribed
+range as the obstruction to a Borel primitive, while controlling
+\emph{all} cocycles in the resulting group. We construct a surjection
+onto a product of circles from a space containing a small box. The
+box supplies common lifts of circle representatives. Splitting then
+asks whether the slopes of a homomorphism lift linearly. This also
+places a sharp upper bound on complexity outside the test family.
+
+The earlier settings of \cite{Real,Compact} concern prodiscrete
+bases with vector coefficients and compact bases with prodiscrete
+coefficients. Here the base is Euclidean. The groups in
+Theorem~\ref{thm:common} are uncountable and admit no basis of
+open subgroups. Indeed uncountably many distinct digit strings
+belong to $C$, and such a basis together with the small-subgroup
+condition would force discreteness.
+
+\section{From equations almost everywhere to genuine extensions}\label{sec:model}
+
+We use the measurable cochain setting of Moore \cite{Moore}.
+We give the passage to pointwise equations because we will need
+a section with specific behavior at zero and will subsequently
+restrict cocycles to null subspaces.
+
+\subsection{Algebra with pointwise representatives}
+
+Subtracting the coboundary of a constant normalizes any pointwise
+cocycle to $c(x,0)=0$, since \eqref{eq:coc} makes $c(x,0)$
+constant. Give $E=G\times V$ the operation
+\[
+      (g,x)+(h,y)=(g+h+c(x,y),x+y).
+\]
+This is an abelian standard Borel group with identity $(0,0)$.
+The section $s(x)=(0,x)$ has defect $\delta s=c$ in the kernel.
+Changing the section adds a coboundary. Conversely an equivalence
+of extensions carries a section to a section, and a change by
+a Borel cochain gives an equivalence by translation in each fiber.
+A primitive $f$ makes $s-f$ a homomorphism.
+
+For additive Borel maps $A,B:W\to V$ compare the two lifts
+$s((A+B)x)$ and $s(Ax)+s(Bx)$ of $(A+B)x$. Their difference is a
+Borel map to $G$. Taking defects gives
+\begin{equation}\label{eq:addmaps}
+                 (A+B)^*[c]=A^*[c]+B^*[c].
+\end{equation}
+The second defect splits as a sum because $E$ is abelian. Taking
+scalar matrices and using functoriality of pullback proves the
+vector space assertion. With the coordinate inclusions $\iota_i$
+and projections $\pi_i$, apply \eqref{eq:addmaps} to
+$\id_V=\sum_i\iota_i\pi_i$. The inverse of restriction is
+$([c_i])_i\mapsto\sum_i\pi_i^*[c_i]$, as
+$\pi_i\iota_j=0$ for $i\ne j$ and a constant cocycle is a
+coboundary. These operations commute with Borel homomorphisms
+of coefficient groups.
+
+\subsection{Two elementary facts about measurable maps}
+
+For the rest of the section $G$ is Polish. We take $L^0$ modulo
+Lebesgue null sets. One metric on $L^0(V,G)$ integrates a bounded
+compatible complete invariant metric on $G$ against a probability
+density strictly positive on $V$. It induces local convergence in
+measure. This is a Polish group, by approximation with countably
+many simple functions and the almost everywhere subsequence test
+for completeness. We use the corresponding construction for maps
+to Polish spaces as well. Convergence can be checked by extracting
+an almost everywhere convergent further subsequence from every
+subsequence.
+
+Pullback along a surjective linear map of Euclidean spaces is
+continuous on these spaces by this test and Fubini's theorem.
+This proves closedness of $\Zd_d(G)$ and continuity of $\delta$.
+Its image $\Bd_d(G)$ is Polishable, since the quotient by the
+closed kernel maps continuously and injectively onto the image.
+In particular the image is Borel by Lusin--Souslin
+\cite{Kechris}. The same subsequence test shows that constants
+form a closed copy of the target. The translations
+$T_x f(t)=f(t+x)$ act continuously. So do the nonzero dilations.
+Indeed on a fixed compact set and for parameters near a given
+parameter, the transformed sets lie in one compact set and the
+inverse Jacobians are bounded. Approximate there by a finite
+simple function. For its level sets the assertion follows by
+approximating their indicators in $L^1$ by continuous functions
+of compact support.
+
+\begin{lemma}\label{lem:ae}
+Let $P$ be a Polish group. A measurable $u:V\to P$ satisfying
+$u(x+y)=u(x)u(y)$ for almost all pairs agrees almost everywhere
+with a unique continuous homomorphism. If the equation holds
+everywhere, then $u$ itself is continuous.
+\end{lemma}
+\begin{proof}
+Form the continuous map $x\mapsto[t\mapsto u(x+t)u(t)^{-1}]$
+into $L^0(V,P)$. It takes values in the closed set of constants
+on a conull, hence dense, set and therefore everywhere. Denote
+its constant by $v(x)$. For fixed $x,y$ factor
+\[
+ u(x+y+t)u(t)^{-1}
+   =u(x+y+t)u(y+t)^{-1}\,u(y+t)u(t)^{-1}.
+\]
+Both factors take the required constant values for almost all $t$.
+Thus $v$ is a homomorphism. Fubini gives equality almost everywhere
+with $u$, or everywhere in the pointwise case. Continuity gives
+uniqueness.
+\end{proof}
+
+\begin{lemma}\label{lem:sec}
+A continuous surjective homomorphism between Polish groups is
+open and admits a Borel section taking identity to identity and
+continuous there.
+\end{lemma}
+\begin{proof}
+For an identity neighborhood $W$, take an open identity neighborhood
+$O$ with $O^{-1}O\subset W$. Countably many translates of $O$
+cover the domain. Its image is analytic and nonmeager, so Pettis'
+theorem \cite{Kechris} puts a neighborhood inside the image of $W$.
+
+Fix a compatible complete metric on the domain. Given a nonempty
+open set $D$ and a fiber meeting it, choose from a countable basis
+the first ball of diameter below $1$ with closure in $D$ meeting
+the fiber in its interior. Iterate with the chosen open ball in
+place of $D$ and with diameters below $2^{-n}$ at step $n$,
+starting at $n=0$. Openness makes each choice Borel in the base.
+The centers converge to a point of the closed fiber in $D$.
+Apply this construction in a decreasing neighborhood basis
+$D_n$ at the identity, starting with the whole domain. Off the
+identity use the last $D_n$ whose image contains the base point.
+Such a last index exists by continuity. At the identity choose the
+identity. This gives the asserted continuity.
+\end{proof}
+
+\subsection{A Polish extension for each measurable class}
+
+\begin{proposition}\label{prop:strict}
+Passage to classes modulo null sets induces an isomorphism
+\[
+           \Hd_d(G)\longrightarrow \Zd_d(G)/\Bd_d(G).
+\]
+Each class on the right has a pointwise representative $\delta s$
+arising from a Borel section of a Polish abelian extension, with
+$s(0)=0$ and $s$ continuous at zero.
+\end{proposition}
+\begin{proof}
+Write $L=L^0(V,G)$, embed $G$ in $L$ as constants by $i$, and
+let $q:L\to L/iG$ be the quotient. Translations fix the constants
+and act continuously on the quotient by openness. Choose a Borel
+representative of $c\in\Zd_d(G)$ and put $F(x)(t)=c(t,x)$.
+The map $F:V\to L$ is Borel, as its distances from a countable
+dense set are integrals of jointly Borel functions. Fubini gives
+\begin{equation}\label{eq:shapiro}
+  F(x)+T_x F(y)-F(x+y)=i(c(x,y))
+\end{equation}
+for almost all pairs. In the semidirect product with multiplication
+$(l,x)(k,y)=(l+T_x k,x+y)$, the map $x\mapsto(qF(x),x)$ is
+an almost everywhere homomorphism. By Lemma~\ref{lem:ae} its
+continuous correction is $(b(x),x)$. Define
+\[
+        E=\{(l,x)\in L\rtimes V:q(l)=b(x)\}.
+\]
+This is a closed subgroup. Its projection to $V$ is onto with
+central kernel $iG$, and is open by Lemma~\ref{lem:sec}.
+The commutator on $E^2$ therefore descends to a continuous map on
+$V^2$. For almost all $x,y$ we can use the lifts $(F(x),x)$ and
+$(F(y),y)$. Equation \eqref{eq:shapiro} and symmetry make their
+commutator trivial almost everywhere. Continuity makes $E$ abelian.
+
+Choose $s$ by Lemma~\ref{lem:sec}. The defect $\delta s$, identified
+with a function into $G$, is Borel, symmetric and satisfies the
+cocycle equation everywhere. The difference $(F(x),x)-s(x)$ is
+in the kernel almost everywhere. Giving this difference the value
+zero on the exceptional set produces a Borel $g:V\to G$ with
+\[
+                            c=\delta s+\delta g
+                    \quad\text{almost everywhere}.
+\]
+This proves surjectivity.
+
+For injectivity start with a pointwise cocycle $c$. Equation
+\eqref{eq:shapiro} then holds for all $x,y$ and $qF=b$ everywhere.
+If $c=\delta f$ almost everywhere, the map
+$x\mapsto (F(x)-i(f(x)),x)$ is an almost everywhere homomorphism
+into $E$. Its correction under Lemma~\ref{lem:ae} still projects to
+$x$ everywhere. Subtract this homomorphic lift from $(F(x),x)$.
+The resulting Borel kernel coordinate has defect $c$ everywhere.
+\end{proof}
+
+For $t\ne0$, dilation of both variables represents scalar
+multiplication on the quotient. At zero we use the zero cocycle.
+This gives a jointly Borel choice of representatives of scalar
+multiples. Coordinate restriction, in contrast, was performed
+before passage to null classes.
+
+\section{Lattices and small changes of a primitive}\label{sec:paths}
+
+Let $s:V\to E$ be as in Proposition~\ref{prop:strict}, with
+projection $p:E\to V$. The purpose of a lattice is to turn a
+global estimate on the failure of additivity into an estimate on
+a fixed finite number of values of $s$ near the origin.
+
+\begin{lemma}\label{lem:grid}
+For $c_s=\delta s$ there are Borel $b_h:V\to G$, $h>0$, zero
+on a neighborhood of $0$, with
+\[
+              c_s-\delta b_h\longrightarrow 0
+              \qquad\text{uniformly on }V^2\text{ as }h\downarrow0.
+\]
+\end{lemma}
+\begin{proof}
+Write $e_i$ for the standard basis, and define
+\[
+ n_h(x)_i=m(x_i/h),\qquad u_h(x)=x-hn_h(x),\qquad
+ L_h(k)=\sum_{i=1}^d k_i s(he_i)\quad(k\in\Z^d).
+\]
+We have $pL_h(k)=hk$ and $\|u_h(x)\|_\infty\le h/2$.
+The map $s_h(x)=L_h(n_h(x))+s(u_h(x))$ is another section.
+Set $b_h=s-s_h$ in the kernel. It vanishes for
+$\|x\|_\infty<h/2$. The large integer coefficients disappear on
+taking the defect. We obtain
+\begin{equation}\label{eq:grid}
+\begin{aligned}
+ c_s(x,y)-\delta b_h(x,y)
+   &=s(u_h(x))+s(u_h(y))-s(u_h(x+y))-L_h(k),\\
+             k&=n_h(x+y)-n_h(x)-n_h(y)\in\{-1,0,1\}^d.
+\end{aligned}
+\end{equation}
+The first three terms go to zero uniformly by continuity at zero.
+For the last term use the finitely many possible vectors $k$ and
+$s(he_i)\to0$. The total lies in $G$, which has the subspace
+topology in $E$.
+\end{proof}
+
+\begin{proposition}\label{prop:path}
+For every neighborhood $O$ of zero in $\Zd_d(G)$ there is an
+open neighborhood $O'$ of zero with the following property.
+Every $c\in O'$ is a limit of endpoints $\delta f_1$ of paths
+$t\mapsto f_t$ in $L^0(V,G)$ starting at zero and satisfying
+$\delta f_t\in O$ throughout.
+\end{proposition}
+\begin{proof}
+Abbreviate $\Zd_d(G)$ to $Z$ and $L^0(V,G)$ to $L$. Use the
+uniform topology on paths and let $C_0([0,1],L)$ denote the
+continuous paths starting at zero. In $C_0([0,1],Z)$ take the
+closed subgroup
+\[
+ \mathcal P=\overline{\{t\mapsto\delta f_t:f\in C_0([0,1],L)\}} .
+\]
+Both path groups are Polish. For a section as above, consider
+\[
+            t\mapsto c_s(t\,\cdot,t\,\cdot),\qquad
+            t\mapsto b_h(t\,\cdot).
+\]
+These are continuous for $t>0$ by continuity of dilation. At
+zero, use respectively continuity of $c_s$ at $(0,0)$ and local
+vanishing of $b_h$. Lemma~\ref{lem:grid} gives convergence of the
+defects of the second paths to the first path uniformly in $t$,
+since the estimate holds on all of $V^2$. Thus $c_s$ is an
+endpoint in $\mathcal P$.
+
+Every $g\in L$ can be joined to zero by a path. For $0\le t<1$
+use $g$ on the ball of radius $t/(1-t)$ and zero off it, and take
+$g$ at $t=1$. Spheres are null, including the point at radius zero.
+Thus $\delta g$ is also an endpoint. Proposition~\ref{prop:strict}
+shows that evaluation at $1$ maps $\mathcal P$ onto $Z$.
+By Lemma~\ref{lem:sec} this evaluation is open.
+
+Take an open neighborhood of zero inside $O$. Paths with range
+in this neighborhood form an open set in $\mathcal P$ by
+compactness of $[0,1]$. Use its image under evaluation as $O'$.
+Approximate each of these paths uniformly by paths of defects.
+Eventually these stay inside $O$ as required.
+\end{proof}
+
+\begin{proof}[Proof of the turbulence assertion of Theorem~\ref{thm:turb}]
+For a point $z$, an open neighborhood $U$ of $z$ and an identity
+neighborhood $W$ in the acting group, the local orbit consists of
+points reachable by finitely many moves from $W$ with all intermediate
+points in $U$. At $z=0$ apply Proposition~\ref{prop:path} to
+$O=U$. Subdivide each approximating path so that successive
+differences $f_{t_{i+1}}-f_{t_i}$ belong to $W$, using uniform
+continuity. Its endpoint after applying $\delta$ belongs to the
+local orbit, whose closure therefore contains $O'$. Translation
+gives the assertion at every $z$.
+
+The endpoint argument also shows density of $\Bd_d(G)$ in
+$\Zd_d(G)$. A proper dense Borel subgroup is meager by Pettis'
+theorem, since an open subgroup is closed. Thus in the proper
+case every orbit is dense and meager and every local orbit is
+somewhere dense. This is turbulence. Hjorth's turbulence theorem
+\cite{Hjorth} excludes Borel classification by countable structures.
+\end{proof}
+
+\section{Independent nonsplit classes}\label{sec:size}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:turb}]
+Write $Z=\Zd_d(G)$ and $B=\Bd_d(G)$ and suppose $B\ne Z$.
+First $Z/B$ has infinite real dimension. Otherwise choose
+representatives $z_1,\ldots,z_n$ for a basis with $n>0$.
+The coordinate homomorphism $Z\to\R^n$ has graph
+\[
+    \{(z,t): z-\textstyle\sum_i D_{t_i}z_i\in B\},\qquad
+    D_a z(x,y)=z(ax,ay)\ (a\ne0),\quad D_0z=0 .
+\]
+The graph is Borel by Section~\ref{sec:model}. Its projection
+onto $Z$ is bijective, so the map is Borel and hence continuous
+by automatic continuity for Polish groups. It vanishes on the
+dense subgroup $B$ and thus everywhere, a contradiction.
+
+For each $n\ge 0$ the relation
+\[
+ R_n=\{(z_1,\ldots,z_n,z):[z]\in
+          \spn_{\R}\{[z_1],\ldots,[z_n]\}\}
+\]
+is analytic, by existential quantification over $\R^n$ in the same
+formula. Each last-coordinate section is a proper analytic subgroup
+containing $B$. As before Pettis' theorem makes it meager.
+The Kuratowski--Ulam theorem makes $R_n$ meager, since analytic
+sets have the Baire property.
+
+The space $Z$ has no isolated points since it contains a proper
+dense subgroup. Apply the independent-set theorem of Mycielski
+\cite{Mycielski} to these countably many meager relations.
+To recall the construction, cover each by countably many closed
+nowhere dense sets and enumerate the resulting constraints.
+In a complete metric, split each open set at a given level into two
+open sets with disjoint closures inside it and diameters below
+$2^{-k}$ at level $k$. Shrink the finitely many sets so that all
+ordered tuples of distinct sets avoid the first $k$ constraints
+of matching arity, even on their closures. This is possible since
+each projection onto distinct factors of the finite product is open
+and onto, and only finitely many dense open conditions are imposed.
+Distinct branches eventually lie in distinct sets. The resulting
+Cantor set has no dependent finite subset modulo $B$, for a
+nonzero coefficient in a dependence would solve for its term.
+The opposite dimension bound follows from $|Z|\le\mc$.
+\end{proof}
+
+We record an application of the grid estimate to the lifting
+argument. For the comparison of measurable and continuous cohomology
+with Fréchet coefficients see Austin and Moore
+\cite[Theorem A]{AM}. The following direct proof for symmetric
+cocycles fixes the primitive uniquely.
+
+\begin{proposition}\label{prop:frechet}
+Let $X$ be a separable real Fréchet space. Every pointwise
+symmetric Borel cocycle on $V$ with values in $X$ has a unique
+Borel primitive vanishing on $e_1,\ldots,e_d$.
+\end{proposition}
+\begin{proof}
+Suppose first that $X$ is Banach. The proof of
+Proposition~\ref{prop:strict} for a pointwise cocycle expresses it
+pointwise as $c_s+\delta g$, using the everywhere lift $(F(x),x)$.
+By Lemma~\ref{lem:grid} we can choose a fixed $h$ with
+$D=c_s-\delta b_h$ bounded in norm on $V^2$.
+
+For a symmetric cocycle $D$, adding lifts of $x,x,y,y$ in the
+two orders that first pair equal or unequal arguments gives
+\[
+    D(x,x)+D(y,y)+D(2x,2y)=2D(x,y)+D(x+y,x+y).
+\]
+This identity also follows by applying \eqref{eq:coc} to the
+three successive additions. Consequently
+\[
+      \delta [x\mapsto D(x,x)/2](x,y)=D(x,y)-D(2x,2y)/2.
+\]
+Set $u(x)=\sum_{j\ge0}2^{-j-1}D(2^j x,2^j x)$.
+Boundedness gives uniform convergence and the defect telescopes
+to $D$, with remainder bounded by $2^{-n}\|D\|_\infty$ after
+$n$ terms. Hence $u+b_h+g$ is a Borel primitive.
+Subtract the linear map taking the same values on the standard
+basis. Uniqueness follows since a Borel additive map is continuous
+and therefore real-linear.
+
+For general $X$ take an increasing defining sequence of seminorms
+and the Banach completions of the respective normed quotients.
+The normalized primitives in these completions agree under
+the bonding maps by uniqueness. The map from $X$ to their inverse
+limit is a homeomorphism onto the limit. Indeed approximate the
+$n$th coordinate of a compatible tuple within $1/n$ by the image
+of a vector of $X$. This also approximates every earlier coordinate
+to that accuracy, so the vectors are Cauchy in all the seminorms
+and converge by completeness. Pulling the compatible Borel tuple
+back to $X$ proves existence. Uniqueness holds as before.
+\end{proof}
+
+\section{A box of representatives and the space of slopes}\label{sec:lifts}
+
+Give $M=\M$ coordinatewise addition and put $w_j=2^{-j}$
+for $j\ge1$. We first work in integer coordinates. Suppose $X$
+is a separable real Fréchet space, $J:X\to\ell^2$ is continuous,
+linear and injective, and $H=J(X)$, viewed in $M$, satisfies the
+following box condition. For every $b<\infty$, $b>0$, the map
+\begin{equation}\label{eq:box}
+  [-b,b]^{\N}\longrightarrow X,\qquad
+        t\longmapsto J^{-1}((w_jt_j)_j)
+\end{equation}
+is defined everywhere and continuous for the product topology.
+In particular $H$ contains all finitely supported sequences.
+
+Write $\T=\R/\Z$. The map
+\[
+    q:X\to\T^{\N},\qquad q(v)_j=(Jv)_j/w_j+\Z
+\]
+is a continuous surjective homomorphism, using representatives
+in $[-1/2,1/2)$ and \eqref{eq:box}. Its kernel identifies with
+\[
+     A_H=\{k\in\Z^{\N}:wk\in H\},\qquad
+        k\mapsto J^{-1}(wk),\qquad (wk)_j=w_j k_j .
+\]
+Give $A_H$ the topology of this closed subgroup of $X$.
+The inclusion in $\Z^{\N}$ is continuous. Its points are separated
+by integer coordinates, so it is totally disconnected. The set
+$\{k:\|wk\|_2<1\}$ contains no nontrivial subgroup, since positive
+multiples of a nonzero vector have unbounded norm. On
+$C_0=\{-1,0,1\}^{\N}$ the topology agrees with the compact product
+topology by \eqref{eq:box}.
+
+For $a\in M^d$, define $f_a:V\to X$ and $p_a:V\to\T^{\N}$ by
+\[
+           (J f_a(x))_j=w_jr(a_j\cdot x/w_j),\qquad
+                 p_a(x)_j=a_j\cdot x/w_j+\Z .
+\]
+Then $q f_a=p_a$, and the defect $\gamma_a=\delta f_a$ has
+coordinates $\kappa(a_j\cdot x/w_j,a_j\cdot y/w_j)$ in $A_H$.
+In particular $\gamma_a$ takes values in $C_0$.
+
+\begin{lemma}\label{lem:cont}
+The maps $a\mapsto f_a$ into $L^0(V,X)$ and $a\mapsto\gamma_a$
+into $\Zd_d(A_H)$ are continuous. The map $a\mapsto p_a$ is a
+topological group isomorphism from $M^d$ onto the closed subgroup
+of $L^0(V,\T^{\N})$ consisting of homomorphisms modulo null sets.
+\end{lemma}
+\begin{proof}
+For a fixed nonzero row $a_j$ the discontinuity set of
+$r(a_j\cdot x/w_j)$ is a countable union of affine hyperplanes.
+For a zero row, $r$ is continuous at the sole argument $0$.
+Outside a null set all coordinates therefore converge along any
+sequence of parameters tending to $a$. The fixed box gives
+convergence in $X$. Apply continuity of the defect and use the
+closed embedding $A_H\to X$, which induces a closed embedding
+on $L^0$ by the subsequence test.
+
+The subgroup of almost everywhere homomorphisms is closed by
+the equation defining it. Lemma~\ref{lem:ae} corrects each of
+them to a continuous one. Every continuous homomorphism
+$V\to\T$ is given by a unique real linear functional modulo
+$\Z$. Indeed its continuous lift to $\R$ taking $0$ to $0$
+exists by simple connectedness, and its defect is integer-valued,
+continuous and zero at $(0,0)$. Apply this coordinatewise.
+The parametrization is continuous by pointwise convergence and
+open by Lemma~\ref{lem:sec}.
+\end{proof}
+
+\begin{proposition}\label{prop:lift}
+The map $a\mapsto[\gamma_a]$ induces a real-linear isomorphism
+$M^d/H^d\simeq\Hd_d(A_H)$. There are a Polish group $P$ and
+continuous open surjective homomorphisms
+\[
+          \Zd_d(A_H)\ \xleftarrow{\;\pi\;}\ P\
+                   \xrightarrow{\;\sigma\;}\ M^d
+ \quad\text{such that}\quad
+          \pi^{-1}(\Bd_d(A_H))=\sigma^{-1}(H^d).
+\]
+\end{proposition}
+\begin{proof}
+Identify $A_H$ with $\ker q$. Let $P$ be the closed subgroup
+of $L^0(V,X)$ consisting of $f$ with $qf$ an almost everywhere
+homomorphism. Set $\pi f=\delta f$ and let $\sigma f$ be the unique
+$a$ such that $qf=p_a$ in $L^0$. Continuity follows from
+Lemma~\ref{lem:cont}. Each $f_a$ belongs to $P$ and
+$\sigma f_a=a$. Given $c\in\Zd_d(A_H)$, regard it as an $X$-valued
+cocycle. Propositions~\ref{prop:strict} and \ref{prop:frechet}
+give $f$ with $\delta f=c$ almost everywhere. Thus $f\in P$.
+Both maps are open by Lemma~\ref{lem:sec}.
+
+If $\delta f=\delta g$ with $g$ taking values in $A_H$, then
+$f-g$ has a continuous additive representative $L:V\to X$ by
+Lemma~\ref{lem:ae}. This representative is real-linear.
+Comparing the slopes of $qL$ and $p_a$ gives $JL(e_i)=a^i$
+for each $i$. Conversely if each $a^i\in H$, the linear map
+$L(x)=\sum_i x_i J^{-1}(a^i)$ has $qL=p_a$. Then $f-L$ has an
+$A_H$-valued representative and the same defect as $f$. This
+proves the equality of preimages.
+
+Two lifts with the same slope differ almost everywhere by an
+$A_H$-valued function. Thus every class is represented by
+$\gamma_a$, and addition of slopes is addition of classes.
+For real $t$ we have $f_{ta}(x)=f_a(tx)$, proving scalar
+compatibility. The equality of preimages gives the stated kernel.
+\end{proof}
+
+The group $P$ is useful because the operation that chooses an
+$X$-valued primitive for a general cocycle need not be continuous.
+Both maps out of $P$ are open, so we can use category on the
+fibers in place of a choice of primitive.
+
+\section{Keeping the exact Borel class}\label{sec:levels}
+
+\subsection{Two transfer principles}
+
+We give the details for difference classes and limit ordinals.
+In the statements below all spaces are Polish.
+
+\begin{lemma}\label{lem:open}
+Let $p:Y\to Z$ be continuous, open and onto. For $S\subset Z$,
+membership of $S$ in $\Sig\alpha$, $\Pie\alpha$ or $\Dif\alpha$
+is equivalent to membership of $p^{-1}S$ in the same class.
+The same holds for the dual classes.
+\end{lemma}
+\begin{proof}
+Continuity gives one direction. For $A\subset Y$ Borel, let
+$A^{\triangle}$ and $A^*$ consist of points of $Z$ over which $A$
+is respectively nonmeager or comeager in the fiber. Fibers are
+nonempty Baire spaces. The transform $\triangle$ preserves
+$\Sig\alpha$ and $*$ preserves $\Pie\alpha$. Here are the
+induction details. For open $A$, $A^{\triangle}=p(A)$ is open.
+Complementation gives the assertion for closed sets. At higher
+levels $\triangle$ commutes with countable unions, and for
+$F\in\Pie\beta$ the set $F^{\triangle}$ is a countable union of
+$\Pie\beta$ sets relative to open subspaces. Indeed, restrict $p$
+to each basic open $D$ over $p(D)$ and take the comeager transform
+of $F\cap D$ there. These restrictions are again open surjections
+of Polish spaces. By the Baire property a nonmeager Borel set
+is comeager on some nonempty relatively open part of the fiber.
+A relative $\Pie\beta$ set in an open set belongs to
+$\Sig{\beta+1}$ in the whole space, also for $\beta=1$.
+This proves the induction, with complementation at each step.
+
+For a union of whole fibers either transform returns $S$. If
+$p^{-1}S=A\setminus B$ with $A,B\in\Pie\alpha$, then
+$S=A^*\setminus B^*$. Indeed on a fiber outside $S$ one has
+$A\subset B$ there, and on a fiber over $S$ one has $A$ full
+and $B$ empty. This is the category argument of
+\cite[Proposition 3.1]{Lupini}. Taking complements proves the
+remaining assertions.
+\end{proof}
+
+\begin{lemma}\label{lem:slices}
+Suppose $D=\bigcup_n K_n\subset Y$ with $K_n$ compact and
+$\theta:D\to Z$ injective and continuous on each $K_n$. For
+$A\subset D$, membership of $A$ in $Y$ and of $\theta A$ in $Z$
+is equivalent for the classes
+\[
+    \Sig\alpha,\ \Dif\alpha\quad(\alpha\ge2),\qquad
+    \Pie\alpha\quad(\alpha\ge3).
+\]
+If $A$ and $\theta A$ are proper dense Polishable subgroups of
+their respective ambient Polish groups, every exact class in
+$\mathcal L$ is preserved.
+\end{lemma}
+\begin{proof}
+Each restriction to $K_n$ is a homeomorphism onto a compact set.
+For the additive classes take the countable union of the images
+of $A\cap K_n$, using that a relative $\Sig\alpha$ set in a
+closed subspace is $\Sig\alpha$ for $\alpha\ge2$. Apply the same
+argument to the inverse on the compact images. For $\alpha\ge3$
+pass to complements using
+\[
+       Z\setminus\theta A=(Z\setminus\theta D)\cup\theta(D\setminus A)
+\]
+and $\theta D\in\Sig2$. Write a difference as the difference of
+two $\Sig\alpha$ sets, by complementing both sets and reversing
+their order if necessary. Intersect both with $D$ before applying
+the additive case. This is the compact-set argument used for
+operator ranges in \cite[Corollary 13.10]{Lupini}.
+
+A proper dense Polishable subgroup is meager and thus fails to
+be $G_\delta$. This handles exactness at $\Sig2$. For a Polishable
+subgroup membership in the dual of $\Dif\alpha$ implies membership
+in $\Sig\alpha$ or $\Pie\alpha$ by \cite[Lemma 3.2]{Lupini}.
+Each of these two smaller classes lies in both the difference
+class and its dual. Hence the preceding equivalences and the
+$G_\delta$ observation handle exactness for the differences as well.
+\end{proof}
+
+\begin{proposition}\label{prop:classes}
+Under the box condition, if $H$ has exact class $\Gamma$ in
+$\mathcal L$ in $M$, then $A_H$ in $\Z^{\N}$ and $\Bd_d(A_H)$ in
+$\Zd_d(A_H)$ have exact class $\Gamma$.
+\end{proposition}
+\begin{proof}
+Finite powers of $H$ have the same exact class by closure under
+finite intersections and the slice $a\mapsto(a,0,\ldots,0)$.
+Use Lemma~\ref{lem:open} for the two maps in
+Proposition~\ref{prop:lift}. For the integer subgroup use the map
+\[
+      \Z^{\N}\times(-1,1)^{\N}\to M,\qquad (k,t)\mapsto w(k+t).
+\]
+It is an open continuous surjection, as each coordinate map has
+these properties. Its inverse image of $H$ is
+$A_H\times(-1,1)^{\N}$ by \eqref{eq:box}. Apply Lemma~\ref{lem:open}
+and the zero slice in the second factor.
+\end{proof}
+
+\subsection{Inserting a fixed box into an operator range}
+
+\begin{proposition}\label{prop:range}
+For every $\Gamma\in\mathcal L$ there are $X,J,H$ as in
+Section~\ref{sec:lifts}, with $H$ of exact class $\Gamma$ in $M$.
+For the successor entries in \eqref{eq:list} one can take $X$
+Banach.
+\end{proposition}
+\begin{proof}
+We first obtain a continuous linear injection $T:X_0\to\ell^2$
+whose image $H_0$ contains the standard basis and has the required
+exact class in the product $M$.
+
+For the successor entries use the range theorem
+\cite[Theorem 1.4 and Corollary 13.10]{Lupini}. It gives a compact
+injective operator from a separable real Banach space into
+$\ell^2$ with dense range of exact class $\Gamma$ in $\ell^2$.
+Gram--Schmidt applied to a dense sequence in its range yields
+an orthonormal basis in that range. Compose with the isometry
+carrying this basis to the standard one. The closures in $\ell^2$
+of the images of the balls of integer radii are compact. Apply
+Lemma~\ref{lem:slices} to the coordinate inclusion of their union
+into $M$. The range is a proper dense Polishable subgroup in both
+spaces, so its exact class is preserved.
+
+For a positive countable limit $\lambda$, choose successor
+entries $\Pie{\alpha_n}$ with $\alpha_n<\lambda$ strictly increasing
+to $\lambda$. Use the preceding construction for maps
+$T_n:X_n\to\ell^2$ with images $H_n$. Index the coordinates by
+$\N^2$ and set
+\[
+ X_0=\{((x_n),z)\in\textstyle\prod_n X_n\times\ell^2(\N^2):
+                      z_{n,\cdot}=T_n x_n\text{ for every }n\},
+ \qquad T((x_n),z)=z .
+\]
+The defining equalities are closed and $T$ is injective. The
+range contains the standard basis and equals
+$\ell^2(\N^2)\cap\prod_n H_n$. It belongs to $\Pie\lambda$
+in the product since $\ell^2$ is $F_\sigma$ there (bound the
+finite partial sums of squares). It belongs to no additive or
+multiplicative class of index below $\lambda$. Indeed inserting
+a single nonzero row at row $n$ pulls the range back to $H_n$.
+
+For clarity, the exclusion of $\Sig\lambda$ uses the subgroup
+theorem \cite[Theorem 1.1]{Lupini}. The range is a proper dense
+Polishable subgroup. Every listed exact class before
+$\Pie\lambda$ lies in a Borel level strictly below $\lambda$,
+and every listed class after it contains both $\Pie\lambda$ and
+$\Sig\lambda$. Thus if the range and its complement were both
+$\Pie\lambda$, none of the allowed exact classes could apply.
+Reindex the coordinates by $\N$.
+
+It remains to arrange \eqref{eq:box} with the \emph{same} weights
+for every range. Write $v_i=T^{-1}e_i$, and let $p_n$ be increasing
+defining seminorms on $X_0$. Choose indices $j_i$ with
+$j_{i+1}\ge j_i+2$ so large that
+\[
+                   2^{-j_i}p_i(v_i)\le 2^{-i}.
+\]
+Put $S=\{j_i:i\ge1\}$. Use $X=X_0\times\ell^2(S^c)$ and put
+$Tx$ in coordinates $S$ in order, filling the remaining coordinates
+by the second factor. This defines $J$. Its range is
+\[
+         H=\{u\in\ell^2:(u_{j_i})_i\in H_0\}.
+\]
+Intersecting with $\ell^2\in\Sig2$ preserves each class under
+consideration, and inserting zeros on $S^c$ gives the reverse
+continuous reduction from $H_0$. Finally the series
+$\sum_i 2^{-j_i}t_{j_i}v_i$ converges uniformly on each bounded
+box in every fixed seminorm, by the displayed inequality on the
+tail. Its sum is continuous there in the product topology.
+The complementary coordinates give the same conclusion by square
+summability of $w$. This proves \eqref{eq:box}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spectrum}]
+A proper $\Bd_d(G)$ is dense and Polishable and therefore
+neither closed nor open. Theorem 1.1 of \cite{Lupini} puts its
+exact class in \eqref{eq:list}. Propositions~\ref{prop:range}
+and \ref{prop:classes} realize the full list.
+\end{proof}
+
+\section{One compact set of real carries}\label{sec:digits}
+
+All the integer groups used above are contained in the group
+\[
+        A_*=\{k\in\Z^{\N}:wk\in\ell^2\}
+              =\bigcup_{m\ge1}K_m,\qquad
+        K_m=\{k:\|wk\|_2\le m\}.
+\]
+We use two topologies here. Its Polish topology is that of the
+closed subgroup $wA_*$ of $\ell^2$. Each $K_m$ is compact in the
+\emph{product} topology of $\Z^{\N}$, since $|k_j|\le m2^j$ and
+the bound on the norm is closed under coordinatewise convergence.
+We need continuity on each of these compact sets. It is essential
+to keep a single representation for sequences of arbitrarily
+large norm.
+
+\begin{lemma}\label{lem:embed}
+In every uncountable Polishable subgroup $U$ of $\R$ there are
+elements $\beta_j$ for which
+\[
+             \theta:A_*\to U,\qquad
+                  \theta(k)=\sum_{j\ge1}\beta_j k_j
+\]
+is an injective continuous homomorphism for the Polish group
+topologies. Its restriction to each $K_m$ is continuous from the
+product topology to $U$. Its image has Hausdorff dimension zero
+in $\R$.
+\end{lemma}
+\begin{proof}
+Use a compatible complete invariant metric $d_U$ on $U$. We
+choose $\beta_j$ rationally independent. After the first $n$
+choices let
+\[
+ \eta_n=\min\left\{\left|\sum_{j=1}^n a_j\beta_j\right|:
+       a\in\Z^n\setminus\{0\},\quad |a_j|\le n2^j\right\}>0 .
+\]
+At step $j$ require
+\begin{equation}\label{eq:gaps}
+\begin{aligned}
+ 2^j d_U(0,\beta_j)&<2^{-j},\\
+ 2^j|\beta_j|&<2^{-j}\min\big(\{2^{-j^3}\}
+                        \cup\{\eta_i:1\le i<j\}\big).
+\end{aligned}
+\end{equation}
+The inclusion into the line is continuous. Every neighborhood
+in $U$ is uncountable, since countably many translates cover $U$.
+Omitting the rational span of the previous choices is permissible.
+
+For $k\in K_m$ the terms of the series are bounded in $d_U$ by
+$m2^{-j}$. Uniform convergence in $U$ proves continuity on
+$K_m$ with the product topology and gives the homomorphism
+identity on $A_*$. Convergent sequences in the Polish topology of
+$A_*$ are bounded in the weighted norm and converge coordinatewise.
+Thus $\theta$ is also continuous in that topology.
+
+For a nonzero $k\in K_m$ take $n\ge m$ large enough to include a
+nonzero digit. The partial sum then satisfies
+$\big|\sum_{j\le n}\beta_j k_j\big|\ge\eta_n$. The tail has
+absolute value at most $m2^{-n}\eta_n<\eta_n$ by \eqref{eq:gaps}.
+This proves injectivity without requiring one bound on the
+digits for the whole group.
+
+For fixed $m$, the first $n$ digits have at most
+$\prod_{j\le n}(2m2^j+1)=\exp(O_m(n^2))$ possibilities. Each
+prefix covers a subset of the line of diameter at most
+$2m\,2^{-n}2^{-n^3}$. For any positive exponent the sum of these
+diameters to that power tends to zero. Thus every $\theta K_m$
+and their union have Hausdorff dimension zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:common}]
+Use $\theta$ from Lemma~\ref{lem:embed} once, with
+$K=\theta A_*$ and $C=\theta C_0$. For each $\Gamma$ use
+Proposition~\ref{prop:range} and put $G_\Gamma=\theta A_H$ and
+$H_\Gamma=H$. The identity $A_H\to A_*$ is continuous in the
+respective Polish group topologies by continuity of $J$ into
+$\ell^2$. Hence these images are Polishable and $\theta$ gives
+isomorphisms for the intrinsic Polish topologies. The box
+condition supplies compactness of $C$ in each topology.
+The subgroup $A_H$ in $\Z^{\N}$ contains every finitely supported
+integer sequence and is proper by Proposition~\ref{prop:classes}.
+Its image contains $\beta_1,\beta_2$ with irrational ratio, so it
+is dense in the line, and is proper by the dimension bound.
+Apply Lemma~\ref{lem:slices} on $A_*$ with the compact pieces
+$K_m$. It preserves the exact class of $A_H$ in $\Z^{\N}$ upon
+passage to $G_\Gamma$ in $\R$.
+
+Formula \eqref{eq:formula} is $\theta\gamma_a$.
+Lemmas~\ref{lem:cont} and \ref{lem:embed} and
+Propositions~\ref{prop:lift} and \ref{prop:classes} give continuity,
+the quotient formula and both complexity statements. All other
+intrinsic properties follow from the closed kernel description
+in Section~\ref{sec:lifts}.
+\end{proof}
+
+\begin{corollary}
+For each of these groups the map on classes induced by
+$G_\Gamma\hookrightarrow K$ is the quotient map
+\[
+    M^d/H_\Gamma^d\longrightarrow M^d/(\ell^2)^d .
+\]
+Its kernel is $(\ell^2)^d/H_\Gamma^d$.
+\end{corollary}
+\begin{proof}
+Use $X=\ell^2$ and $J=\id$ for $K$. The box condition holds by
+square summability of $w$. The representatives in
+\eqref{eq:formula} coincide for the two groups, giving the
+assertion on every class by surjectivity.
+\end{proof}
+
+\subsection*{One space of inputs}
+
+There is a stronger way to hold the input fixed. Write
+\[
+ Y_C=\{c\in\Zd_d(\R): c(x,y)\in C
+                            \text{ for almost every }(x,y)\}.
+\]
+This is a closed Polish space by the subsequence test.
+The topology of $C$ in each $G_\Gamma$ agrees with its real
+topology by compactness. Thus each of the natural maps
+$Y_C\to\Zd_d(G_\Gamma)$ is continuous. Denote by $E_\Gamma$
+the equivalence relation on $Y_C$ that asks for a $G_\Gamma$-valued
+primitive of the difference. A Borel reduction from one equivalence
+relation to another is a Borel map preserving and reflecting
+equivalence.
+
+\begin{corollary}\label{cor:fixed}
+For each $\Gamma$ the following three equivalence relations are
+pairwise Borel reducible to one another.
+\begin{enumerate}
+\item equivalence on $\Zd_d(G_\Gamma)$ modulo coboundaries,
+\item $E_\Gamma$ on $Y_C$,
+\item equivalence on $M^d$ modulo $H_\Gamma^d$.
+\end{enumerate}
+In particular each $E_\Gamma$ admits no Borel classification by countable
+structures. For distinct entries of \eqref{eq:list} the resulting
+relations on $Y_C$ are never Borel bireducible.
+\end{corollary}
+\begin{proof}
+Inclusion reduces the second relation to the first, and the
+continuous map $a\mapsto c_a$ reduces the third to the second.
+To reduce the first to the third, identify $G_\Gamma$ with $A_H$
+and take a Borel section $s$ of $\pi$ in
+Proposition~\ref{prop:lift}, using Lemma~\ref{lem:sec}. Map
+$c$ to $\sigma s(c)$. For two inputs use the preimage identity
+on $s(c)-s(c')$. This proves the reductions. Theorem~\ref{thm:turb}
+now applies.
+
+For the last assertion, suppose there is a Borel reduction
+from the coset relation for $H_\Gamma^d$ to the one for
+$H_{\Gamma'}^d$. The latter belongs to $\Gamma'$ by continuity
+of subtraction. Refine the domain Polish topology, preserving
+the Borel sets, to make the reduction continuous
+\cite{Kechris}. The first relation is thus potentially $\Gamma'$,
+meaning that it belongs to $\Gamma'$ in the refined product
+topology. By \cite[Theorem 3.3]{Lupini} we have
+$H_\Gamma^d\in\Gamma'$ in the original topology. A reduction in
+both directions would give both cross-memberships. At distinct
+Borel indices the lower class is contained in both the higher
+class and its dual. At a common index the additive and
+multiplicative classes are dual, and each lies in both the
+difference class and its dual. Thus the two cross-memberships
+contradict exactness whenever the entries differ.
+\end{proof}
+
+For example, the relations corresponding to $\Sig3$ and $\Pie3$
+on this very space are incomparable under Borel reducibility.
+Both use the same pointwise equations, and even the two individual
+quotients have the same dimension over $\R$. The difference lies
+in which changes of section are allowed.
+
+\section*{Verification}
+
+The accompanying Lean files check eighteen algebraic statements.
+The module \texttt{Grid} proves the defect identities, the kernel
+calculation for the corrected section, \eqref{eq:grid} in abstract
+groups and the doubling identity of Section~\ref{sec:size}.
+The module \texttt{Carry} proves the half-open rounding bounds,
+the three possible values of $\kappa$, symmetry, the cocycle
+identity and the weighted formula. The module \texttt{Lifting}
+proves, among other identities, that a defect admits a primitive
+in the kernel of a homomorphism exactly when the original function
+has the same image as an additive map. This last equivalence is
+algebraic, without measurability requirements. The analytic,
+topological and descriptive set theoretic arguments are proved
+in the text.
+
+The script \texttt{check.py} uses all multiples of $1/8$ from
+$-2$ to $2$. It tests the scalar identities on this grid, including
+all $35\,937$ triples for the cocycle equation. It checks \eqref{eq:grid} on
+$1\,875$ two-dimensional pairs and the two primitive formulas on
+$5\,000$ weighted coordinate instances by rational arithmetic.
+
+\section*{Acknowledgment}
+The author set the research objective and requested explicit proofs
+and reproducible checks. Astra, an AI assistant from OpenAI,
+selected the problem, developed the constructions and proofs,
+reviewed the literature, wrote the manuscript, and prepared the
+finite checks and partial Lean verification.
+
+\begin{thebibliography}{10}
+
+\bibitem{AM}
+T. Austin and C. C. Moore,
+\href{https://doi.org/10.1007/s00208-012-0868-z}{Continuity properties
+of measurable group cohomology}, \emph{Math. Ann.} \textbf{356}
+(2013), 885--937.
+Preprint \href{https://arxiv.org/abs/1004.4937v4}{arXiv:1004.4937v4}.
+
+\bibitem{Hjorth}
+G. Hjorth,
+\href{https://doi.org/10.1090/surv/075}{\emph{Classification and
+Orbit Equivalence Relations}}, Mathematical Surveys and Monographs
+75, American Mathematical Society, 2000.
+
+\bibitem{Subgroups}
+G. Hjorth,
+\href{https://doi.org/10.1007/3-7643-7692-9_11}{Subgroups of abelian
+Polish groups}, in \emph{Set Theory}, Trends in Mathematics,
+Birkhäuser, 2006, 297--308.
+
+\bibitem{KR}
+V. G. Kanovei and M. Reeken,
+\href{https://www.mathnet.ru/eng/tm518}{On Ulam's problem of stability
+of non-exact homomorphisms}, \emph{Trudy Mat. Inst. Steklova}
+\textbf{231} (2000), 249--283. English translation,
+\emph{Proc. Steklov Inst. Math.} \textbf{231} (2000), 238--270.
+
+\bibitem{Kechris}
+A. S. Kechris,
+\href{https://doi.org/10.1007/978-1-4612-4190-4}{\emph{Classical
+Descriptive Set Theory}}, Graduate Texts in Mathematics 156,
+Springer, 1995.
+
+\bibitem{Lupini}
+M. Lupini, Complexity classes of Polish subgroups,
+\href{https://arxiv.org/abs/2202.01965v2}{arXiv:2202.01965v2},
+26 November 2026.
+
+\bibitem{Moore}
+C. C. Moore,
+\href{https://doi.org/10.1090/S0002-9947-1976-0414775-X}{Group
+extensions and cohomology for locally compact groups. III},
+\emph{Trans. Amer. Math. Soc.} \textbf{221} (1976), 1--33.
+
+\bibitem{Mycielski}
+J. Mycielski,
+\href{https://doi.org/10.4064/fm-55-2-139-147}{Independent sets
+in topological algebras}, \emph{Fund. Math.} \textbf{55}
+(1964), 139--147.
+
+\bibitem{Real}
+Z. Nie,
+\href{https://ghoulrabbit.github.io/splitting-borel-extensions/}{Splitting
+Borel extensions by Fréchet spaces}, preprint, version 1.0, 2026.
+
+\bibitem{Compact}
+Z. Nie,
+\href{https://ghoulrabbit.github.io/compact-abelian-extensions/}{Splitting
+and complexity of abelian extensions of compact groups},
+preprint, version 1.0, 2026.
+
+\bibitem{Richter}
+L. Richter, All Borel group extensions of finite-dimensional real
+space are trivial,
+\href{https://arxiv.org/abs/2505.07216v1}{arXiv:2505.07216v1},
+12 May 2025.
+\end{thebibliography}
+\end{document}

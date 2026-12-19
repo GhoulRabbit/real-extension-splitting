@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbulence and splitting of Borel extensions of Euclidean space · Zirun Nie</title>
+<meta name="description" content="Richter’s Questions 5.1 and 5.2 on the Borel cohomology of real space with uncountable coefficients. Dense coboundaries, turbulence and all possible nonclosed Borel classes.">
+<meta name="citation_title" content="Turbulence and splitting of Borel extensions of Euclidean space">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/19">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/real-extension-splitting/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/real-extension-splitting/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16232e;background:#fdfdfb;font:1.17rem/1.65 Georgia,'Times New Roman',serif}
+main{max-width:47rem;padding:clamp(2rem,6vw,5.6rem) 1.35rem 2.5rem;margin:auto}
+h1,h2{font-weight:500;line-height:1.11;letter-spacing:-.023em}
+h1{font-size:clamp(2.45rem,6vw,3.65rem);margin:.45em 0 .52em}
+h2{font-size:1.72rem;margin:1.65em 0 .45em}
+header p,nav,footer,.series{font:1rem/1.6 system-ui,sans-serif;color:#495866}
+.series{font-size:.78rem;text-transform:uppercase;font-weight:600;letter-spacing:.12em;color:#2e675a}
+p{margin:.85em 0}
+nav{display:flex;flex-wrap:wrap;column-gap:1.3rem;row-gap:.65rem;align-items:center;border-block:1px solid #bdcdc8;margin:1.7rem 0;padding:1rem 0}
+a{color:#09594f;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:#13222f}
+nav a:first-child{background:#115c52;color:white;text-decoration:none;padding:.52rem 1rem;border-radius:3px}
+nav a:first-child:hover{background:#183d39}
+a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
+[lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
+footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+</style>
+</head>
+<body><main>
+<header>
+<div class="series">Descriptive set theory · Preprint 1.0</div>
+<h1>Turbulence and splitting of Borel extensions of Euclidean space</h1>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>19 December 2026</p>
+</header>
+<nav aria-label="Paper and reproducibility">
+<a href="paper.pdf">Read the paper</a>
+<a href="paper.tex">Source</a>
+<a href="https://github.com/GhoulRabbit/real-extension-splitting/tree/v1.0">Version 1.0</a>
+<a href="https://github.com/GhoulRabbit/real-extension-splitting/tree/v1.0/lean">Lean proofs</a>
+<a href="https://github.com/GhoulRabbit/real-extension-splitting/blob/v1.0/check.py">Exact tests</a>
+</nav>
+<h2>When does a symmetric Borel cocycle on real space have a Borel primitive?</h2>
+<p>Consider a sequence of rounding errors, one at each binary scale. Adding two inputs gives a carry of −1, 0 or 1 at every scale. The equation has an integer solution in each coordinate. Requiring the whole solution to belong to a prescribed group can change its solvability.</p>
+<p>Linus Richter’s <a href="https://arxiv.org/abs/2505.07216v1">Questions 5.1 and 5.2 (arXiv:2505.07216v1)</a> ask how the cohomology of Euclidean space depends on the dimension and the coefficient group. Here extensions are abelian. For any standard Borel abelian group, the extension group over real <i>d</i>-space is the <i>d</i>-fold power of the group over the line.</p>
+<h2>Density and turbulence</h2>
+<p>With Polish coefficients, coboundaries are dense for local convergence in measure. Either every extension splits or the action by coboundaries is turbulent and the quotient has real dimension continuum. The second case excludes classification by countable structures.</p>
+<h2>The exact spectrum</h2>
+<p>The possible proper splitting loci realize every nonclosed complexity class of a Polishable subgroup. These are Π⁰<sub>λ</sub> for positive countable limits λ and Σ⁰<sub>1+ρ</sub>, D(Π⁰<sub>1+ρ</sub>) and Π⁰<sub>1+ρ+1</sub> for countable successor ordinals ρ. We use the classification and operator ranges of <a href="https://arxiv.org/abs/2202.01965v2">M. Lupini</a>.</p>
+<p>Inside any prescribed uncountable Polishable real subgroup, a common compact set of Hausdorff dimension zero supports all the carry cocycles. The extension relations on this fixed input space are pairwise distinct up to Borel bireducibility.</p>
+<h2 lang="zh">实数上的 Borel 扩张何时分裂？</h2>
+<p lang="zh">本文研究 Richter 关于不可数系数群的问题 5.1 和 5.2。对可赋予相容波兰群拓扑的阿贝尔系数群，只要有一个扩张不分裂，就有连续统多个实线性无关的类。即便固定进位公式和取值紧集，只改变允许原函数取值的实数子群，分裂问题也能达到所有可能的非闭复杂度。</p>
+<h2>Verification</h2>
+<p>The <a href="https://github.com/GhoulRabbit/real-extension-splitting/blob/v1.0/lean/README.md">18 Lean statements</a> cover algebraic identities for lattices, rounding and lifting. The analytic and descriptive set theoretic arguments are in the paper. Independent finite tests include 35,937 triples in exact arithmetic.</p>
+<footer>
+<p>Zirun Nie (2026). <cite>Turbulence and splitting of Borel extensions of Euclidean space</cite>. Preprint, version 1.0. <a href="https://github.com/GhoulRabbit/real-extension-splitting/tree/v1.0">https://github.com/GhoulRabbit/real-extension-splitting/tree/v1.0</a></p>
+<p>The author set the research objective and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the problem, developed the constructions and proofs, reviewed the literature, wrote the manuscript, and prepared the finite checks and partial Lean verification.</p>
+</footer></main></body></html>

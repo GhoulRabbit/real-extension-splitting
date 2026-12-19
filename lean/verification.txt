@@ -1,0 +1,30 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+RealExt/Grid.lean  SHA-256 1751a845d6c227cfee1ab7b7288d01d206143e8c0ead86de3364a24f38726e1d
+RealExt/Carry.lean  SHA-256 c4e50ef180310d1fb56eff4d68c070e5d427dba962f95a5d36dd35e68fbca3a8
+RealExt/Lifting.lean  SHA-256 cb0e7454d374f017ec17041ec5a848a31843e7aacb1d6fb4f6635debf462fb0e
+RealExt.lean  SHA-256 398143973e3ee700fe014f3cde074553f77605110fa02e0539f42fac10f86639
+
+RealExt.defect_symmetric  []
+RealExt.defect_cocycle  [propext]
+RealExt.section_grid  [propext]
+RealExt.lattice_identity  [propext]
+RealExt.doubling  []
+RealExt.remainder_bounds  [Classical.choice, Quot.sound, propext]
+RealExt.carry_formula  [Classical.choice, Quot.sound, propext]
+RealExt.carry_bounds  [Classical.choice, Quot.sound, propext]
+RealExt.carry_cases  [Classical.choice, Quot.sound, propext]
+RealExt.carry_cocycle  [Classical.choice, Quot.sound, propext]
+RealExt.carry_symmetric  [Classical.choice, Quot.sound, propext]
+RealExt.scaled_formula  [Classical.choice, Quot.sound, propext]
+RealExt.defect_difference  [propext]
+RealExt.defect_zero_iff  [propext]
+RealExt.equal_defect_iff  [Quot.sound, propext]
+RealExt.kernel_primitive_iff  [Quot.sound, propext]
+RealExt.same_slope  [propext]
+RealExt.kernel_defect  [propext]
+
+3 proof modules, one aggregate import, 18 theorems.
+Exit status 0.

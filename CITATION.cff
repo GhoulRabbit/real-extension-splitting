@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Cite the version of the preprint used in your work."
+title: "Turbulence and splitting of Borel extensions of Euclidean space"
+type: software
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-19"
+repository-code: "https://github.com/GhoulRabbit/real-extension-splitting"
+url: "https://ghoulrabbit.github.io/real-extension-splitting/"
+preferred-citation:
+  type: report
+  title: "Turbulence and splitting of Borel extensions of Euclidean space"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/real-extension-splitting/tree/v1.0"
